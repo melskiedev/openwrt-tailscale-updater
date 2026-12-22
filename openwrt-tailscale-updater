@@ -209,8 +209,8 @@ theme_load() {
 }
 
 theme_save() {
-    mkdir -p "$STATE_DIR"
-    printf 'THEME=%s\n' "$THEME_NAME" > "$THEME_FILE"
+    mkdir -p "$STATE_DIR" || die "Could not create theme directory: $STATE_DIR"
+    printf 'THEME=%s\n' "$THEME_NAME" > "$THEME_FILE" || die "Could not save theme: $THEME_FILE"
     chmod 600 "$THEME_FILE" 2>/dev/null || true
 }
 
